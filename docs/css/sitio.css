@@ -1,0 +1,584 @@
+/* ArquiTechB2B · Sitio oficial · «Materia oscura»
+   Reproducción estática del lienzo Main.dc.html. Cian = señal. Ámbar = solo cifras y evidencia. */
+
+/* Space Grotesk servida desde el propio sitio: subconjunto latino de Google Fonts, licencia OFL en fonts/OFL.txt. */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../fonts/space-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg: #000000;
+  --panel: #05070B;
+  --line: #1E2C40;
+  --cyan: #00E0FF;
+  --amber: #F5B041;
+  --text: #E2E8F0;
+  --muted: #849BAF;
+  --font-display: 'Space Grotesk', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-text: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+  --gutter: clamp(20px, 5vw, 72px);
+}
+
+/* ---------- Base ---------- */
+/* El CTA fijo ocupa los 73 px de abajo (24 de margen y 49 de alto): con este margen, el navegador sube por encima de
+   él el control al que se llega con Tab. */
+html { background: var(--bg); scroll-padding-bottom: 96px; }
+body { margin: 0; background: var(--bg); }
+a { color: var(--cyan); }
+[id] { scroll-margin-top: 96px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+input[type=range] { accent-color: var(--cyan); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.cifra { color: var(--amber); }
+[hidden] { display: none !important; }
+
+.raiz {
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+  overflow-x: clip;
+}
+
+/* ---------- Interacción ---------- */
+.lift { transition: transform .5s cubic-bezier(.2, .7, .2, 1), border-color .5s, box-shadow .5s; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background .3s, color .3s, box-shadow .3s;
+}
+@media (hover: hover) {
+  .lift:hover { transform: translateY(-6px) scale(1.01); border-color: var(--cyan); box-shadow: 0 24px 60px -20px rgba(0, 224, 255, .25); }
+  .btn:hover { box-shadow: 0 0 0 1px var(--cyan), 0 0 32px rgba(0, 224, 255, .35); }
+}
+.btn-primario { padding: 15px 24px; background: var(--cyan); color: #000000; font-weight: 600; }
+.btn-secundario { padding: 15px 24px; border: 1px solid var(--line); color: var(--text); }
+.btn-contorno { padding: 11px 18px; border: 1px solid var(--cyan); color: var(--cyan); font-size: 14px; }
+.btn-grande { padding: 16px 26px; }
+.btn-chico { padding: 10px 18px; font-size: 14px; }
+button.btn { font-family: inherit; line-height: inherit; cursor: pointer; }
+.btn-primario { border: 0; }
+.btn-secundario { background: transparent; }
+.btn:disabled { opacity: .45; cursor: default; box-shadow: none; }
+
+/* ---------- Cabecera ----------
+   Fondo al 80 % con desenfoque: el menú conserva contraste AA sobre cualquier sección; revisar.mjs lo mide. */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px var(--gutter);
+  background: rgba(0, 0, 0, .8);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.marca { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; }
+.marca-texto { display: flex; align-items: baseline; gap: 6px; }
+.marca-nombre { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.marca-b2b { font-family: var(--font-mono); font-size: 11px; color: var(--cyan); letter-spacing: 0.12em; }
+.nav { display: flex; flex-wrap: wrap; gap: 0 22px; font-size: 14px; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
+.nav a:hover { color: var(--text); }
+
+/* ---------- Héroe ---------- */
+.heroe {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding: 96px var(--gutter) 120px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.micelio { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.vineta {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 60% at 50% 55%, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .55) 62%, #000000 100%);
+}
+.heroe-contenido {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+  align-items: center;
+}
+.heroe-texto { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+.etiqueta { margin: 0; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.18em; color: var(--cyan); text-transform: uppercase; }
+.titulo-heroe { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(36px, 5.2vw, 72px); line-height: 1.04; letter-spacing: -0.025em; }
+.entrada { margin: 0; max-width: 620px; font-size: 18px; line-height: 1.55; color: var(--muted); }
+.acciones { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* ---------- Estimador ---------- */
+.estimador {
+  flex: 1 1 340px;
+  min-width: 0;
+  max-width: 440px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(5, 7, 11, .82);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 40px 120px -40px rgba(0, 224, 255, .18);
+}
+.estimador-etiqueta { margin: 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; color: var(--cyan); text-transform: uppercase; }
+.campo { display: flex; flex-direction: column; gap: 8px; }
+.campo label { font-size: 14px; color: var(--muted); }
+.campo input { width: 100%; min-height: 44px; }
+.valor { font-family: var(--font-mono); font-size: 16px; }
+.resultado { padding-top: 18px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.resultado-etiqueta { font-size: 14px; color: var(--muted); }
+.resultado-cifra { font-family: var(--font-display); font-size: 40px; font-weight: 600; color: var(--amber); letter-spacing: -0.02em; }
+.nota { margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+
+/* ---------- Estimador en pasos: traducción del «Multi-Step Setup Wizard» de olewandowski1 (21st.dev) ---------- */
+.asistente-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.asistente-insignia { flex: none; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.asistente-progreso { height: 4px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.asistente-progreso span { display: block; width: 25%; height: 100%; background: var(--cyan); transition: width .4s cubic-bezier(.2, .7, .2, 1); }
+.asistente-pasos { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.asistente-paso {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.asistente-paso:disabled { cursor: default; opacity: .55; }
+.asistente-paso[aria-current="step"] { color: var(--text); }
+.asistente-circulo { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--muted); border-radius: 50%; font-family: var(--font-mono); font-size: 12px; transition: background .3s, border-color .3s, color .3s; }
+.asistente-paso[aria-current="step"] .asistente-circulo { border-color: var(--cyan); background: var(--cyan); color: #000000; }
+.asistente-paso.hecho .asistente-circulo { border-color: var(--cyan); background: rgba(0, 224, 255, .1); color: var(--cyan); }
+.asistente-circulo .check { display: none; width: 14px; height: 14px; }
+.asistente-paso.hecho .asistente-circulo .num { display: none; }
+.asistente-paso.hecho .asistente-circulo .check { display: block; }
+.asistente-panel { display: flex; flex-direction: column; gap: 16px; }
+.js .asistente-panel:not(.activo) { display: none; }
+.js .asistente-panel.activo { animation: asistente-entra .35s cubic-bezier(.2, .7, .2, 1); }
+@keyframes asistente-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.asistente-titulo { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; }
+.asistente-titulo:focus { outline: none; }
+.opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); gap: 10px; }
+.opciones-tamano { grid-template-columns: repeat(2, 1fr); }
+.opcion {
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--muted);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .3s, background .3s, box-shadow .3s;
+}
+.opcion[aria-pressed="true"] { border-color: var(--cyan); background: rgba(0, 224, 255, .12); box-shadow: inset 0 0 0 1px var(--cyan); }
+@media (hover: hover) { .opcion:hover { border-color: var(--cyan); } }
+.referencia { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(0, 224, 255, .04); }
+.referencia p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.fuente { margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.resumen { margin: 0; display: flex; flex-direction: column; }
+.resumen div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.resumen div:last-child { border-bottom: 0; }
+.resumen dt { font-size: 14px; color: var(--muted); }
+.resumen dd { margin: 0; font-family: var(--font-mono); font-size: 14px; text-align: right; }
+.resumen .resumen-fuga dd { font-family: var(--font-display); font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+.asistente-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+/* En pantallas anchas, texto y estimador se alinean arriba: si la tarjeta cambia de alto entre pasos, el texto no se mueve. */
+@media (min-width: 1100px) {
+  .heroe-contenido { align-items: flex-start; }
+}
+
+/* ---------- Secciones ---------- */
+.seccion { padding: 120px var(--gutter); border-top: 1px solid var(--line); }
+.seccion-contenido { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+.titulo-seccion { margin: 0; max-width: 900px; font-family: var(--font-display); font-weight: 500; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.1; letter-spacing: -0.02em; }
+.rejilla { display: grid; gap: 20px; }
+.rejilla-pruebas { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+
+/* ---------- Tarjetas ---------- */
+.tarjeta { border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; }
+.tarjeta h3 { margin: 0; font-weight: 500; }
+.tarjeta p { margin: 0; color: var(--muted); line-height: 1.55; }
+.tarjeta-clave { font-family: var(--font-mono); color: var(--cyan); font-size: 13px; }
+.tarjeta-prueba { padding: 32px; border-radius: 20px; gap: 14px; color: var(--text); text-decoration: none; }
+.tarjeta-prueba h3 { font-family: var(--font-display); font-size: 28px; }
+
+/* ---------- Servicios: paneles ----------
+   Sin JS, los cinco servicios se leen completos en una rejilla. Con JS, rejilla de alto fijo: el panel abierto mide 5fr
+   y los demás 1fr, y siempre hay uno abierto (lo abren el puntero, el toque y el foco; ver sitio.js). En fila en
+   escritorio y en columna en móvil. Sin ámbar: aquí no hay cifras. */
+.servicios-lista { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.servicio { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); transition: border-color .3s, box-shadow .3s; }
+.servicio-titulo { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; }
+.servicio-boton {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 24px 24px 12px;
+  border: 0;
+  border-radius: 17px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+/* Sin JS, los botones no hacen nada: la mano solo aparece con JS. */
+.js .servicio-boton { cursor: pointer; }
+.servicio-boton:focus-visible { outline-offset: -3px; }
+.servicio-clave { flex: none; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0; color: var(--cyan); }
+.servicio-nombre { min-width: 0; }
+.servicio-texto { padding: 0 24px 24px; }
+.servicio-texto p { margin: 0; max-width: 46ch; color: var(--muted); line-height: 1.55; }
+
+.js .servicios-lista {
+  --s1: 1fr; --s2: 1fr; --s3: 1fr; --s4: 1fr; --s5: 1fr;
+  height: 480px;
+  grid-template-columns: var(--s1) var(--s2) var(--s3) var(--s4) var(--s5);
+  transition: grid-template-columns .5s cubic-bezier(.2, .7, .2, 1), grid-template-rows .5s cubic-bezier(.2, .7, .2, 1);
+}
+.js .servicios-lista:has(> .servicio:nth-child(1).abierto) { --s1: 5fr; }
+.js .servicios-lista:has(> .servicio:nth-child(2).abierto) { --s2: 5fr; }
+.js .servicios-lista:has(> .servicio:nth-child(3).abierto) { --s3: 5fr; }
+.js .servicios-lista:has(> .servicio:nth-child(4).abierto) { --s4: 5fr; }
+.js .servicios-lista:has(> .servicio:nth-child(5).abierto) { --s5: 5fr; }
+.js .servicio.abierto { border-color: var(--cyan); box-shadow: 0 24px 60px -24px rgba(0, 224, 255, .25); }
+.js .servicio.abierto .servicio-texto { margin-top: auto; }
+.js .servicio-texto { transition: opacity .35s ease .2s; }
+/* El texto de un panel cerrado sale del flujo y no se ve ni se lee; el botón del panel dice que está cerrado. */
+.js .servicio:not(.abierto) .servicio-texto { position: absolute; inset: 0; overflow: hidden; visibility: hidden; opacity: 0; transition: none; }
+@media (hover: hover) {
+  .js .servicio:not(.abierto):hover { border-color: var(--muted); }
+}
+/* Escritorio: en fila; el título de un panel cerrado va en vertical para caber en su columna de 1fr. */
+@media (min-width: 721px) {
+  .js .servicio:not(.abierto) .servicio-boton { flex: 1 1 auto; writing-mode: vertical-rl; align-items: center; padding: 22px 0; }
+  .js .servicio:not(.abierto) .servicio-titulo { display: flex; flex: 1 1 auto; font-size: 18px; }
+}
+/* Móvil: en columna; el panel abierto mide 5fr de alto y los demás 1fr. */
+@media (max-width: 720px) {
+  .js .servicios-lista {
+    height: 720px;
+    gap: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--s1) var(--s2) var(--s3) var(--s4) var(--s5);
+  }
+  .servicio-titulo { font-size: 20px; }
+  .servicio-boton { padding: 18px 18px 10px; }
+  .servicio-texto { padding: 0 18px 18px; }
+  .js .servicio:not(.abierto) .servicio-titulo { display: flex; flex: 1 1 auto; font-size: 17px; }
+  .js .servicio:not(.abierto) .servicio-boton { align-items: center; padding: 10px 18px; }
+}
+@media (forced-colors: active) {
+  .servicio { border-color: CanvasText; }
+  .js .servicio.abierto { border-color: Highlight; }
+}
+
+/* ---------- Radiografía: bento con mini interfaces (traducción del «Bento Mini UI» de sajad en 21st.dev) ----------
+   Las mini interfaces son ilustraciones sin cifras: no muestran montos ni porcentajes. */
+.bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.bento-tarjeta { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+.bento-ancha { grid-column: 1 / -1; }
+.bento-visual {
+  position: relative;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  overflow: hidden;
+  background: radial-gradient(ellipse 70% 90% at 50% 120%, rgba(0, 224, 255, .09), rgba(0, 224, 255, 0) 70%);
+}
+.bento-texto { display: flex; flex-direction: column; gap: 12px; padding: 0 28px 28px; }
+.bento-texto h3 { margin: 0; font-size: 22px; font-weight: 500; }
+.bento-texto p { margin: 0; max-width: 44ch; color: var(--muted); line-height: 1.55; }
+@media (min-width: 900px) {
+  .bento-ancha { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; }
+  .bento-ancha .bento-visual { height: 260px; }
+  .bento-ancha .bento-texto { padding: 28px 40px 28px 8px; }
+}
+@media (max-width: 720px) {
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .bento-visual { height: 220px; }
+}
+.mini {
+  width: min(340px, 100%);
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(30, 44, 64, .28);
+  transition: opacity .9s cubic-bezier(.42, 0, 0, 1), transform .9s cubic-bezier(.42, 0, 0, 1);
+}
+.mini-angosta { width: min(250px, 100%); }
+.mini-titulo { margin: 0 0 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.mini-fila { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.mini-pista { position: relative; display: block; height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.barra-usa { position: absolute; inset: 0; border-radius: 999px; background: var(--cyan); transform-origin: left center; transition: transform .9s cubic-bezier(.42, 0, 0, 1); }
+.uso-1 { transform: scaleX(.38); transition-delay: .5s; }
+.uso-2 { transform: scaleX(.72); transition-delay: .65s; }
+.uso-3 { transform: scaleX(.24); transition-delay: .8s; }
+.mini-leyenda { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; font-size: 11px; color: var(--muted); }
+.muestra { flex: none; display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+.muestra:not(:first-child) { margin-left: 10px; }
+.muestra-paga { background: var(--line); }
+.muestra-usa { background: var(--cyan); }
+.muestra-aviso { border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--cyan); }
+.muestra-renueva { border-radius: 50%; background: var(--cyan); }
+.mini-fugas { display: flex; flex-direction: column; gap: 5px; padding-top: 6px; }
+.mini-fugas span { display: block; height: 7px; border-radius: 999px; background: var(--amber); transform-origin: left center; transition: transform .7s cubic-bezier(.42, 0, 0, 1); }
+.mini-fugas span:nth-child(1) { width: 100%; transition-delay: .45s; }
+.mini-fugas span:nth-child(2) { width: 86%; opacity: .9; transition-delay: .51s; }
+.mini-fugas span:nth-child(3) { width: 74%; opacity: .82; transition-delay: .57s; }
+.mini-fugas span:nth-child(4) { width: 64%; opacity: .74; transition-delay: .63s; }
+.mini-fugas span:nth-child(5) { width: 55%; opacity: .66; transition-delay: .69s; }
+.mini-fugas span:nth-child(6) { width: 47%; opacity: .58; transition-delay: .75s; }
+.mini-fugas span:nth-child(7) { width: 40%; opacity: .5; transition-delay: .81s; }
+.mini-fugas span:nth-child(8) { width: 34%; opacity: .44; transition-delay: .87s; }
+.mini-fugas span:nth-child(9) { width: 29%; opacity: .38; transition-delay: .93s; }
+.mini-fugas span:nth-child(10) { width: 25%; opacity: .32; transition-delay: .99s; }
+.mini-mes { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; padding-top: 6px; }
+.mini-mes span { aspect-ratio: 1; border-radius: 5px; background: rgba(132, 155, 175, .14); transition: background .5s, box-shadow .5s; }
+.mini-mes .aviso { background: transparent; box-shadow: inset 0 0 0 1.5px var(--cyan); }
+.mini-mes .renueva { background: var(--cyan); box-shadow: 0 0 12px rgba(0, 224, 255, .5); }
+.mini-mes .m1 { transition-delay: .5s; }
+.mini-mes .m2 { transition-delay: .7s; }
+.mini-mes .m3 { transition-delay: .9s; }
+.mini-mes .m4 { transition-delay: 1.1s; }
+.mini-mes .m5 { transition-delay: 1.3s; }
+.mini-mes .m6 { transition-delay: 1.5s; }
+/* Estado inicial, solo con JS: cada mini interfaz se arma una vez, cuando su tarjeta entra en pantalla. */
+.js .bento-tarjeta:not(.en-vista) .mini { opacity: 0; transform: translateY(40px); }
+.js .bento-tarjeta:not(.en-vista) .barra-usa,
+.js .bento-tarjeta:not(.en-vista) .mini-fugas span { transform: scaleX(0); }
+.js .bento-tarjeta:not(.en-vista) .mini-mes .aviso,
+.js .bento-tarjeta:not(.en-vista) .mini-mes .renueva { background: rgba(132, 155, 175, .14); box-shadow: none; }
+
+/* ---------- Método: lista que se marca (traducción del código de «Task Steps» de ddoemonn en 21st.dev) ----------
+   Sin JS, los seis documentos se ven completos y sin marcas. Con JS, como en el original, cada uno pasa de pendiente
+   (un punto) a en curso (un arco que gira y un brillo que recorre el nombre) y a hecho (la palomita salta y aparece su
+   uso, a la derecha como el dato del original). Cian en lugar del verde del original; sin ámbar: aquí no hay cifras. */
+.pasos { max-width: 900px; margin: 0; padding: 10px 12px; box-sizing: border-box; list-style: none; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
+.paso { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 8px; }
+.paso + .paso { margin-top: 2px; }
+.paso-nombre { flex: 1 1 auto; min-width: 0; font-family: var(--font-mono); color: var(--cyan); }
+.paso-uso { flex: 0 1 auto; color: var(--muted); font-size: 15px; line-height: 1.45; text-align: right; }
+.js .paso-marca { flex: none; display: grid; place-items: center; width: 20px; height: 20px; color: var(--muted); }
+.js .paso-marca > * { grid-area: 1 / 1; }
+.js .paso-punto { width: 6px; height: 6px; border-radius: 2px; background: rgba(226, 232, 240, .2); }
+.js .paso-giro { width: 15px; height: 15px; }
+.js .paso-hecho { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: rgba(0, 224, 255, .16); color: var(--cyan); }
+.js .paso-palomita { width: 14px; height: 14px; }
+.js .paso:not(.pendiente) .paso-punto,
+.js .paso:not(.activo) .paso-giro,
+.js .paso:not(.hecho) .paso-hecho { display: none; }
+.js .paso.activo .paso-giro { animation: paso-gira .8s linear infinite, paso-entra .15s ease-out; }
+.js .paso.hecho .paso-hecho { animation: paso-salta .32s; }
+.js .paso-nombre { transition: color .2s; }
+.js .paso.pendiente .paso-nombre { color: var(--muted); }
+.js .paso.activo .paso-nombre { font-weight: 500; color: transparent; background: linear-gradient(90deg, var(--muted) 38%, var(--text) 50%, var(--muted) 62%) 0 0 / 220% 100%; -webkit-background-clip: text; background-clip: text; animation: paso-brilla 1.6s linear infinite; }
+.js .paso-uso { transition: opacity .2s; }
+.js .paso:not(.hecho) .paso-uso { opacity: 0; }
+@keyframes paso-gira { to { transform: rotate(360deg); } }
+@keyframes paso-entra { from { opacity: 0; } }
+@keyframes paso-brilla { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+/* El resorte del original (rigidez 640, amortiguamiento 22, masa 0.7) se pasa de largo un 15 % hacia los 120 ms y
+   asienta hacia los 300 ms; estos cuadros lo reproducen. */
+@keyframes paso-salta { 0% { opacity: 0; transform: scale(.4); } 40% { opacity: 1; transform: scale(1.09); } 70% { transform: scale(.985); } 100% { opacity: 1; transform: scale(1); } }
+/* Móvil: el uso baja a su propia línea, alineado con el nombre. */
+@media (max-width: 720px) {
+  .paso { flex-wrap: wrap; row-gap: 2px; padding-top: 8px; padding-bottom: 8px; }
+  .paso-uso { flex-basis: 100%; text-align: left; }
+  .js .paso-uso { padding-left: 32px; }
+}
+
+/* ---------- Pruebas públicas: luz que recorre el borde (traducción del código de «Border Beam Panel» de rmahammad en
+   21st.dev, que viene de Motiq, motiq.dev, licencia MIT) ----------
+   Como en el original, dos cometas recorren el borde de cada tarjeta, a 180° uno del otro: el anillo es un degradado
+   cónico que gira con --haz, recortado con dos máscaras (mask-composite: exclude) para dejar solo 2 px; detrás va una
+   copia desenfocada al 20 %, como luz proyectada (al 35 % el texto de las tarjetas bajaba de 4.5:1). Sin JS o con
+   movimiento reducido, el anillo queda quieto a 40°. Los dos cometas son cian: el original usa azul y coral, y en el
+   sitio el ámbar es solo para cifras. */
+.tarjeta-prueba { position: relative; isolation: isolate; --haz: 40deg; }
+.tarjeta-prueba::before,
+.tarjeta-prueba::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--haz),
+    transparent 0deg,
+    color-mix(in srgb, var(--cyan) 4%, transparent) 18deg,
+    color-mix(in srgb, var(--cyan) 55%, transparent) 46deg,
+    var(--cyan) 56deg,
+    color-mix(in srgb, var(--cyan) 22%, #fff) 60deg,
+    transparent 63deg,
+    transparent 198deg,
+    color-mix(in srgb, var(--cyan) 4%, transparent) 216deg,
+    color-mix(in srgb, var(--cyan) 50%, transparent) 244deg,
+    var(--cyan) 254deg,
+    color-mix(in srgb, var(--cyan) 26%, #fff) 258deg,
+    transparent 261deg,
+    transparent 360deg);
+}
+.tarjeta-prueba::before { z-index: -1; filter: blur(14px); opacity: .2; }
+.tarjeta-prueba::after {
+  padding: 2px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+@media (forced-colors: active) {
+  .tarjeta-prueba::before, .tarjeta-prueba::after { display: none; }
+  .tarjeta-prueba { border-color: CanvasText; }
+}
+
+/* ---------- Confianza ---------- */
+.confianza { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 32px; }
+.confianza-item { display: flex; flex-direction: column; gap: 10px; }
+.confianza-etiqueta { margin: 0; font-family: var(--font-mono); font-size: 13px; font-weight: 400; letter-spacing: 0.14em; color: var(--cyan); }
+.confianza-item p { margin: 0; font-size: 20px; line-height: 1.45; }
+/* Frases resaltadas (traducción del código de «Text Highlighter» de danielpetho en 21st.dev). Como en el original, el
+   resaltado es un fondo de un color que crece de izquierda a derecha (background-size de 0 % a 100 %), con
+   box-decoration-break: clone para que cada renglón lleve su propio trazo con las esquinas redondeadas del demo. Empieza
+   0.4 s después de que la frase entra en pantalla y dura 1 s con la curva del resorte del original, sin rebote (la
+   segunda transición la reproduce con linear(); la primera queda para navegadores sin linear()). En lugar del durazno
+   del demo, cian translúcido detrás del texto claro: el texto no cambia de color y conserva un contraste de 9.5:1.
+   Sin JS o con movimiento reducido, el resaltado ya está puesto. */
+.resalta { padding: 0 1px; border-radius: .3em; background: linear-gradient(rgba(0, 224, 255, .28), rgba(0, 224, 255, .28)) 0 0 / 100% 100% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.js .resalta { transition: background-size 1s cubic-bezier(.3, .7, .3, 1) .4s; transition: background-size 1s linear(0, .235 10%, .549 20%, .762 30%, .882 40%, .944 50%, .975 60%, .988 70%, .995 80%, 1) .4s; }
+.js .resalta:not(.puesto) { background-size: 0% 100%; }
+
+/* ---------- Contacto ---------- */
+.contacto {
+  padding: 140px var(--gutter) 160px;
+  border-top: 1px solid var(--line);
+  background: radial-gradient(ellipse 60% 70% at 50% 100%, rgba(0, 224, 255, .10), #000000 70%);
+}
+.contacto-contenido { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+.titulo-contacto { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(30px, 3.8vw, 56px); line-height: 1.08; letter-spacing: -0.02em; }
+.bio { margin: 0; color: var(--muted); font-size: 18px; line-height: 1.55; }
+/* Enlace dentro del titular: cian y subrayado; el relleno vertical agranda la zona táctil sin mover el texto. */
+.titulo-contacto a { color: var(--cyan); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .14em; padding-block: 8px; }
+.titulo-contacto a:hover { color: var(--text); }
+
+/* ---------- Créditos (creditos.html, sin JS) ----------
+   Un bloque por componente: sus datos en una lista de definiciones y su aviso de licencia tal cual, en inglés. Los
+   avisos ajustan la línea para no desbordar a 375 px; los enlaces de origen tienen 44 px de alto. Todas las clases
+   llevan el prefijo «credito»: «.aviso» ya nombra una celda del calendario de la Radiografía. */
+.creditos .seccion-contenido { max-width: 900px; }
+.credito { display: flex; flex-direction: column; gap: 18px; padding-top: 32px; border-top: 1px solid var(--line); }
+.credito h2 { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; }
+.credito-datos { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 4px 20px; font-size: 15px; line-height: 1.5; }
+.credito-datos > div { display: contents; }
+.credito-datos dt { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.credito-datos dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.credito-datos a { display: inline-flex; align-items: center; max-width: 100%; min-height: 44px; }
+.credito-aviso { margin: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--muted); font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---------- Pie y CTA fijo ---------- */
+/* El pie deja libre la franja inferior para que el CTA fijo no tape «Créditos» ni «© 2026». El enlace a Créditos
+   tiene 44 px de zona táctil. */
+.pie {
+  padding: 32px var(--gutter) 104px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+}
+.pie-derecha { display: inline-flex; align-items: center; gap: 20px; }
+.pie-enlace { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: var(--muted); text-underline-offset: 3px; }
+.pie-enlace:hover { color: var(--text); }
+.pie-anio { font-family: var(--font-mono); }
+.cta-fijo {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 30;
+  padding: 14px 22px;
+  background: rgba(5, 7, 11, .9);
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-size: 14px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* ---------- Móvil: el menú pasa a una fila con desplazamiento horizontal ---------- */
+@media (max-width: 720px) {
+  .cabecera { row-gap: 4px; padding-top: 12px; padding-bottom: 8px; }
+  .nav { order: 3; flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { flex: 0 0 auto; }
+  [id] { scroll-margin-top: 150px; }
+}
+
+/* ---------- Revelado con el scroll, solo CSS ----------
+   La entrada termina tras un recorrido fijo de 300 px desde que la sección asoma por abajo, en cualquier ancho y sin
+   depender de su alto: con un rango en porcentaje, las secciones altas (Servicios, con las tarjetas, medía 1,505 px a 375 px) dejaban su
+   etiqueta a media opacidad hasta pasar bajo la cabecera. view(block 0px) cuenta desde el borde real de la pantalla:
+   sin ese 0px, la línea de tiempo toma el scroll-padding-bottom de 96 px del html y la entrada empezaba 96 px tarde. */
+@supports (animation-timeline: view()) {
+  .reveal { animation: surge linear both; animation-timeline: view(block 0px); animation-range: entry 0% entry 300px; }
+  @keyframes surge {
+    from { opacity: 0; transform: translateY(48px) scale(.98); filter: blur(6px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none; }
+  .lift, .btn { transition: none; }
+  .lift:hover { transform: none; }
+  .js .asistente-panel.activo { animation: none; }
+  .asistente-progreso span, .asistente-circulo, .opcion { transition: none; }
+  .mini, .barra-usa, .mini-fugas span, .mini-mes span { transition: none; }
+  .js .paso.activo .paso-giro, .js .paso.hecho .paso-hecho, .js .paso.activo .paso-nombre { animation: none; }
+  .js .paso-nombre, .js .paso-uso { transition: none; }
+  .js .resalta { transition: none; }
+  .js .servicios-lista, .servicio, .js .servicio-texto { transition: none; }
+}

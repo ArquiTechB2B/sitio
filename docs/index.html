@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArquiTech · Inicio</title>
+<meta name="description" content="Te digo en 3 días hábiles cuánto pagas en tecnología que no usas y rediseño tu operación para recuperarlo.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<script>document.documentElement.className += ' js';</script>
+<link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/sitio.css">
+<script src="js/sitio.js" defer></script>
+</head>
+<body>
+<div class="raiz">
+
+<header class="cabecera">
+  <a class="marca" href="#inicio"><span class="marca-texto"><span class="marca-nombre">ArquiTech</span><span class="marca-b2b">B2B</span></span></a>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#radiografia">Radiografía</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#metodo">Método</a>
+    <a href="#pruebas">Pruebas</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <a class="btn btn-contorno" href="https://www.linkedin.com/in/amaury-p%C3%A9rez-23917b129/">Agenda 20 minutos</a>
+</header>
+
+<main>
+
+<section id="inicio" class="heroe" data-sec="inicio" data-cta="Calcula tu fuga" data-cta-href="#calcula">
+  <canvas id="micelio" class="micelio" aria-hidden="true"></canvas>
+  <div class="vineta" aria-hidden="true"></div>
+  <div class="heroe-contenido">
+    <div class="heroe-texto">
+      <p class="etiqueta">Primero encontramos la fuga, luego implementamos</p>
+      <h1 class="titulo-heroe">Te digo en <span class="cifra">3 días hábiles</span> cuánto pagas en tecnología que no usas y rediseño tu operación para recuperarlo.</h1>
+      <p class="entrada">Para dueños, dirección general, finanzas y TI: quien firma el gasto en tecnología. Compras ya revisó por qué se aprobó cada licencia; yo mido qué se usa hoy y cuánto cuesta lo que no.</p>
+      <div class="acciones">
+        <a class="btn btn-primario" href="#calcula">Calcula tu fuga</a>
+        <a class="btn btn-secundario" href="https://github.com/ArquiTechB2B/ecosistema-digital-independiente">Ver el método en GitHub</a>
+      </div>
+    </div>
+
+    <div id="calcula" class="estimador lift" role="group" aria-labelledby="estimador-titulo">
+      <div class="asistente-cabeza">
+        <p id="estimador-titulo" class="estimador-etiqueta">Estimador · tus números</p>
+        <span id="asistente-insignia" class="asistente-insignia">Paso 1 de 4</span>
+      </div>
+      <div id="asistente-progreso" class="asistente-progreso" role="progressbar" aria-label="Avance del estimador" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="Paso 1 de 4"><span id="asistente-barra"></span></div>
+      <ol class="asistente-pasos">
+        <li><button type="button" class="asistente-paso" data-ir="1" aria-current="step"><span class="asistente-circulo"><span class="num">1</span><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="asistente-nombre">Tipo</span></button></li>
+        <li><button type="button" class="asistente-paso" data-ir="2" disabled><span class="asistente-circulo"><span class="num">2</span><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="asistente-nombre">Tamaño</span></button></li>
+        <li><button type="button" class="asistente-paso" data-ir="3" disabled><span class="asistente-circulo"><span class="num">3</span><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="asistente-nombre">Tus números</span></button></li>
+        <li><button type="button" class="asistente-paso" data-ir="4" disabled><span class="asistente-circulo"><span class="num">4</span><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="asistente-nombre">Resumen</span></button></li>
+      </ol>
+
+      <div class="asistente-contenido">
+        <section class="asistente-panel activo" data-paso="1" aria-labelledby="paso-1">
+          <h2 id="paso-1" class="asistente-titulo" tabindex="-1">¿Qué tipo de empresa es la tuya?</h2>
+          <div class="opciones" role="group" aria-labelledby="paso-1">
+            <button type="button" class="opcion" data-tipo="Pyme" aria-pressed="false">Pyme</button>
+            <button type="button" class="opcion" data-tipo="Startup" aria-pressed="false">Startup</button>
+            <button type="button" class="opcion" data-tipo="Empresa grande" aria-pressed="false">Empresa grande</button>
+          </div>
+        </section>
+
+        <section class="asistente-panel" data-paso="2" aria-labelledby="paso-2">
+          <h2 id="paso-2" class="asistente-titulo" tabindex="-1">¿Cuántas personas trabajan en ella?</h2>
+          <div class="opciones opciones-tamano" role="group" aria-labelledby="paso-2">
+            <button type="button" class="opcion" data-tamano="micro" aria-pressed="false">Hasta 10</button>
+            <button type="button" class="opcion" data-tamano="pequena" aria-pressed="false">11 a 50</button>
+            <button type="button" class="opcion" data-tamano="mediana" aria-pressed="false">51 a 250</button>
+            <button type="button" class="opcion" data-tamano="grande" aria-pressed="false">Más de 250</button>
+          </div>
+          <p class="fuente">Rangos de tamaño de INEGI, Censos Económicos 2024.</p>
+        </section>
+
+        <section class="asistente-panel" data-paso="3" aria-labelledby="paso-3">
+          <h2 id="paso-3" class="asistente-titulo" tabindex="-1">Tus números</h2>
+          <div class="referencia">
+            <p>Referencia para empresas de <span id="ref-tamano">—</span></p>
+            <p>Gasto en software: <span id="ref-gasto" class="cifra">—</span> al año</p>
+            <p>Fuga con 36&nbsp;% sin uso: <span id="ref-fuga" class="cifra">—</span> al año</p>
+          </div>
+          <div class="campo">
+            <label for="gasto">Gasto anual en software y tecnología</label>
+            <input id="gasto" type="range" min="500000" max="50000000" step="500000" value="6000000">
+            <span id="gasto-txt" class="valor">MXN 6,000,000</span>
+          </div>
+          <div class="campo">
+            <label for="ocioso">Parte que crees que no se usa</label>
+            <input id="ocioso" type="range" min="0" max="60" step="1" value="36">
+            <span id="ocioso-txt" class="valor">36&nbsp;%</span>
+          </div>
+          <div class="resultado">
+            <span class="resultado-etiqueta">Lo que se va al año</span>
+            <span id="fuga-txt" class="resultado-cifra">—</span>
+            <span class="resultado-etiqueta"><span id="fuga-mes-txt">—</span> al mes</span>
+          </div>
+          <p class="nota">Cuenta hecha con tus valores y con la referencia de mercado para tu tamaño. No usa tus datos. La Radiografía lo mide línea por línea.</p>
+          <p class="fuente">Fuentes: Zylo, 2026 SaaS Management Index: mediana de gasto en SaaS de US$9,455 por persona al año y, en promedio, 36&nbsp;% de licencias SaaS sin uso. Tipo de cambio FIX de Banxico del 23-nov-2026: 19.1648 pesos por dólar.</p>
+          <p id="estimador-anuncio" class="sr-only" aria-live="polite"></p>
+        </section>
+
+        <section class="asistente-panel" data-paso="4" aria-labelledby="paso-4">
+          <h2 id="paso-4" class="asistente-titulo" tabindex="-1">Resumen</h2>
+          <dl class="resumen">
+            <div><dt>Tipo de empresa</dt><dd id="res-tipo">—</dd></div>
+            <div><dt>Personas</dt><dd id="res-tamano">—</dd></div>
+            <div><dt>Gasto anual</dt><dd id="res-gasto">—</dd></div>
+            <div><dt>Parte que no se usa</dt><dd id="res-ocioso">—</dd></div>
+            <div class="resumen-fuga"><dt>Lo que se va al año</dt><dd id="res-fuga" class="cifra">—</dd></div>
+            <div><dt>Al mes</dt><dd id="res-mes">—</dd></div>
+          </dl>
+          <p class="nota">La Radiografía lo mide línea por línea.</p>
+        </section>
+      </div>
+
+      <div class="asistente-pie">
+        <button type="button" id="asistente-atras" class="btn btn-secundario btn-chico" disabled>Atrás</button>
+        <button type="button" id="asistente-siguiente" class="btn btn-primario btn-chico" disabled>Siguiente</button>
+        <a id="asistente-final" class="btn btn-primario btn-chico" href="https://www.linkedin.com/in/amaury-p%C3%A9rez-23917b129/" hidden>Agenda 20 minutos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="radiografia" class="seccion" data-sec="radiografia" data-cta="Pide tu Radiografía" data-cta-href="#contacto">
+  <div class="seccion-contenido reveal">
+    <p class="etiqueta">01 · Radiografía de OPEX Tecnológico</p>
+    <h2 class="titulo-seccion">En <span class="cifra">3 días hábiles</span> recibes tres cosas.</h2>
+    <div class="bento">
+      <article class="bento-tarjeta bento-ancha lift">
+        <div class="bento-visual" aria-hidden="true">
+          <div class="mini">
+            <p class="mini-titulo">Pagas contra usas</p>
+            <div class="mini-fila"><span>Licencia</span><span class="mini-pista"><span class="barra-usa uso-1"></span></span></div>
+            <div class="mini-fila"><span>Suscripción</span><span class="mini-pista"><span class="barra-usa uso-2"></span></span></div>
+            <div class="mini-fila"><span>Contrato</span><span class="mini-pista"><span class="barra-usa uso-3"></span></span></div>
+            <p class="mini-leyenda"><span class="muestra muestra-paga"></span>Pagas<span class="muestra muestra-usa"></span>Usas</p>
+          </div>
+        </div>
+        <div class="bento-texto">
+          <span class="tarjeta-clave">A</span>
+          <h3>Lo que pagas contra lo que usas</h3>
+          <p>Línea por línea, cada licencia, suscripción y contrato frente a su uso real.</p>
+        </div>
+      </article>
+
+      <article class="bento-tarjeta lift">
+        <div class="bento-visual" aria-hidden="true">
+          <div class="mini">
+            <p class="mini-titulo">Fugas, de mayor a menor</p>
+            <div class="mini-fugas"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="bento-texto">
+          <span class="tarjeta-clave">B</span>
+          <h3>Tus 10 mayores fugas</h3>
+          <p>En pesos al año, ordenadas de mayor a menor, con lo que cuesta cortar cada una.</p>
+        </div>
+      </article>
+
+      <article class="bento-tarjeta lift">
+        <div class="bento-visual" aria-hidden="true">
+          <div class="mini mini-angosta">
+            <p class="mini-titulo">Renovaciones</p>
+            <div class="mini-mes"><span></span><span></span><span></span><span class="aviso m1"></span><span></span><span></span><span></span><span></span><span class="renueva m2"></span><span></span><span></span><span></span><span class="aviso m3"></span><span></span><span></span><span></span><span></span><span class="renueva m4"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="aviso m5"></span><span></span><span></span><span></span><span></span><span class="renueva m6"></span><span></span><span></span><span></span><span></span></div>
+            <p class="mini-leyenda"><span class="muestra muestra-aviso"></span>Aviso<span class="muestra muestra-renueva"></span>Renovación</p>
+          </div>
+        </div>
+        <div class="bento-texto">
+          <span class="tarjeta-clave">C</span>
+          <h3>El calendario de renovaciones</h3>
+          <p>Con fecha, monto, plazo de aviso y la cláusula de salida de cada contrato.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="servicios" class="seccion" data-sec="servicios" data-cta="Agenda 20 minutos" data-cta-href="#contacto">
+  <div class="seccion-contenido reveal">
+    <p class="etiqueta">02 · Servicios</p>
+    <h2 class="titulo-seccion">Entras por donde te duele y llegas hasta donde decidas.</h2>
+    <p class="entrada">Agencia Boutique-Tech de Modernización Operativa B2B, Optimización de Procesos y Transición Digital. Somos Arquitectos de la Eficiencia, Estrategas de la Innovación e Implementadores de la Mejora.</p>
+    <ul id="servicios-lista" class="servicios-lista">
+      <li class="servicio abierto">
+        <h3 class="servicio-titulo"><button type="button" id="servicio-01-boton" class="servicio-boton" aria-expanded="true" aria-controls="servicio-01-texto"><span class="servicio-clave">01</span> <span class="servicio-nombre">Radiografía de OPEX Tecnológico</span></button></h3>
+        <div id="servicio-01-texto" class="servicio-texto"><p>Lo que pagas contra lo que usas, línea por línea, y el calendario de tus renovaciones con sus cláusulas de salida.</p></div>
+      </li>
+      <li class="servicio">
+        <h3 class="servicio-titulo"><button type="button" id="servicio-02-boton" class="servicio-boton" aria-expanded="true" aria-controls="servicio-02-texto"><span class="servicio-clave">02</span> <span class="servicio-nombre">Recuperación 90</span></button></h3>
+        <div id="servicio-02-texto" class="servicio-texto"><p>Ejecuto contigo los cortes y las renegociaciones que encontró la Radiografía.</p></div>
+      </li>
+      <li class="servicio">
+        <h3 class="servicio-titulo"><button type="button" id="servicio-03-boton" class="servicio-boton" aria-expanded="true" aria-controls="servicio-03-texto"><span class="servicio-clave">03</span> <span class="servicio-nombre">Guardia de OPEX</span></button></h3>
+        <div id="servicio-03-texto" class="servicio-texto"><p>Revisión mensual de lo que pagas contra lo que usas, con aviso antes de cada renovación.</p></div>
+      </li>
+      <li class="servicio">
+        <h3 class="servicio-titulo"><button type="button" id="servicio-04-boton" class="servicio-boton" aria-expanded="true" aria-controls="servicio-04-texto"><span class="servicio-clave">04</span> <span class="servicio-nombre">IA local soberana</span></button></h3>
+        <div id="servicio-04-texto" class="servicio-texto"><p>Arquitectura con modelos abiertos en tus propios equipos, diseñada para que tus datos sensibles no salgan de tu empresa.</p></div>
+      </li>
+      <li class="servicio">
+        <h3 class="servicio-titulo"><button type="button" id="servicio-05-boton" class="servicio-boton" aria-expanded="true" aria-controls="servicio-05-texto"><span class="servicio-clave">05</span> <span class="servicio-nombre">Desarrollo con vibecoding profesional</span></button></h3>
+        <div id="servicio-05-texto" class="servicio-texto"><p>Soluciones y automatizaciones con IA, documentadas antes de escribir una línea de código.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="metodo" class="seccion" data-sec="metodo" data-cta="Ver el método en GitHub" data-cta-href="https://github.com/ArquiTechB2B/ecosistema-digital-independiente">
+  <div class="seccion-contenido reveal">
+    <p class="etiqueta">03 · Método</p>
+    <h2 id="metodo-titulo" class="titulo-seccion">Ningún proyecto empieza sin seis documentos.</h2>
+    <ol id="metodo-docs" class="pasos" aria-labelledby="metodo-titulo">
+      <li class="paso"><span class="paso-nombre">prd.md</span> <span class="paso-uso">Qué problema resolvemos y para quién</span></li>
+      <li class="paso"><span class="paso-nombre">architecture.md</span> <span class="paso-uso">Cómo fluye la solución y qué la compone</span></li>
+      <li class="paso"><span class="paso-nombre">rules.md</span> <span class="paso-uso">Qué se permite y qué no, en técnica y en ley</span></li>
+      <li class="paso"><span class="paso-nombre">design.md</span> <span class="paso-uso">Cómo se ve y cómo se usa</span></li>
+      <li class="paso"><span class="paso-nombre">task.md</span> <span class="paso-uso">Las tareas, primero las que dan resultado rápido</span></li>
+      <li class="paso"><span class="paso-nombre">memory.md</span> <span class="paso-uso">Cada decisión y cada corrección, sin borrar</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="pruebas" class="seccion" data-sec="pruebas" data-cta="Abrir el EDI en GitHub" data-cta-href="https://github.com/ArquiTechB2B/ecosistema-digital-independiente">
+  <div class="seccion-contenido reveal">
+    <p class="etiqueta">04 · Pruebas públicas</p>
+    <h2 class="titulo-seccion">El método está publicado. Revísalo antes de hablar conmigo.</h2>
+    <div class="rejilla rejilla-pruebas">
+      <a class="tarjeta tarjeta-prueba" href="https://github.com/ArquiTechB2B/ecosistema-digital-independiente"><span class="tarjeta-clave">GitHub · ArquiTechB2B/ecosistema-digital-independiente</span><h3>EDI · Ecosistema Digital Independiente</h3><p>Arquitectura de referencia para que tu empresa sea dueña de sus datos digitales: una sola cifra verificable por métrica, en cuentas propias, en cuatro olas y <span class="cifra">12 semanas</span>.</p></a>
+      <a class="tarjeta tarjeta-prueba" href="https://github.com/ArquiTechB2B/soberano"><span class="tarjeta-clave">GitHub · ArquiTechB2B/soberano · demostración</span><h3>Soberano · IA que corre en tu propio equipo</h3><p>Mi entorno de IA local: valida sus respuestas por niveles y cita sus fuentes. Los datos de tus clientes no salen del equipo.</p></a>
+    </div>
+  </div>
+</section>
+
+<section id="confianza" class="seccion" data-sec="confianza" data-cta="Escríbeme por LinkedIn" data-cta-href="https://www.linkedin.com/in/amaury-p%C3%A9rez-23917b129/">
+  <h2 class="sr-only">Confianza</h2>
+  <div class="confianza reveal">
+    <div class="confianza-item"><h3 class="confianza-etiqueta">TU CÓDIGO</h3><p>Vive en la organización de GitHub de tu empresa. Entro como colaborador y <span class="resalta">salgo al cierre del proyecto</span>.</p></div>
+    <div class="confianza-item"><h3 class="confianza-etiqueta">CÓMO COBRO</h3><p>Honorario fijo más una parte variable <span class="resalta">sobre el ahorro verificado</span>.</p></div>
+    <div class="confianza-item"><h3 class="confianza-etiqueta">SIN CONFLICTO</h3><p><span class="resalta">No revendo software ni recibo comisiones de proveedores</span>.</p></div>
+  </div>
+</section>
+
+<section id="contacto" class="contacto" data-sec="contacto" data-cta="Escríbeme por LinkedIn" data-cta-href="https://www.linkedin.com/in/amaury-p%C3%A9rez-23917b129/">
+  <div class="contacto-contenido reveal">
+    <p class="etiqueta">05 · Un paso</p>
+    <h2 class="titulo-contacto">En <span class="cifra">20 minutos</span> definimos tu auditoría de arranque: qué datos necesito y cómo los proceso en mi propio entorno <a href="https://github.com/ArquiTechB2B/soberano">Soberano</a>, con modelos locales. Tus datos no salen de él.</h2>
+    <p class="bio">Arquitecto de soluciones digitales · Más de 11 años en transformación digital, datos y operación comercial.</p>
+    <a class="btn btn-primario btn-grande" href="https://www.linkedin.com/in/amaury-p%C3%A9rez-23917b129/">Escríbeme por LinkedIn</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <span>ArquiTech · Ciudad de México</span>
+  <span class="pie-derecha"><a class="pie-enlace" href="creditos.html">Créditos</a><span class="pie-anio">© 2026</span></span>
+</footer>
+
+<a id="cta-fijo" class="btn cta-fijo" href="#calcula">Calcula tu fuga</a>
+
+</div>
+</body>
+</html>
